@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <div class="text-center mb-5">
+        <h1>About Us</h1>
+    </div>
+
+    <!-- Our Mission -->
+    <section class="mb-5">
+        <h2>Our Mission</h2>
+        <p>
+            At DreamJobs, our mission is to connect talented individuals with their dream careers. We strive to provide a platform that empowers job seekers and employers alike, fostering a community of growth and opportunity.
+        </p>
+    </section>
+
+    <!-- Our Values -->
+    <section class="mb-5">
+        <h2>Our Values</h2>
+        <ul class="list-group list-group-flush">
+            <li class="list-group-item"><strong>Integrity:</strong> We believe in honesty and transparency in all our dealings.</li>
+            <li class="list-group-item"><strong>Innovation:</strong> We embrace change and continuously seek new ways to improve our services.</li>
+            <li class="list-group-item"><strong>Community:</strong> We are committed to building a supportive and inclusive environment for all.</li>
+            <li class="list-group-item"><strong>Excellence:</strong> We strive for the highest standards in everything we do.</li>
+        </ul>
+    </section>
+
+    <!-- Our Story -->
+    <section class="mb-5">
+        <h2>Our Story</h2>
+        <p>
+            Founded in 2025, DreamJobs was born out of a desire to simplify the job search process. Our team of dedicated professionals understands the challenges faced by both job seekers and employers, and we are here to bridge that gap with innovative solutions and personalized support.
+        </p>
+    </section>
+
+    <!-- Meet the Team -->
+    <section>
+        <h2 class="mb-4 text-center">Meet the Team</h2>
+        <div class="row justify-content-center">
+            <div class="col-md-4 mb-4 text-center">
+                <div class="card border-0">
+                    <img src="{% static 'images/person_1.jpg' %}" class="card-img-top rounded-circle mx-auto d-block" alt="John Doe" style="width: 150px; height: 150px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">Samridhi Adhikari</h5>
+                        <p class="card-text">CEO & Founder</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 text-center">
+                <div class="card border-0">
+                    <img src="{% static 'images/person_3.jpg' %}" class="card-img-top rounded-circle mx-auto d-block" alt="Jane Smith" style="width: 150px; height: 150px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">Sujit Gyawali</h5>
+                        <p class="card-text">Chief Operating Officer</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4 text-center">
+                <div class="card border-0">
+                    <img src="{% static 'images/person_2.jpg' %}" class="card-img-top rounded-circle mx-auto d-block" alt="Emily Johnson" style="width: 150px; height: 150px; object-fit: cover;">
+                    <div class="card-body">
+                        <h5 class="card-title">Himal Bhandari</h5>
+                        <p class="card-text">Head of Marketing</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}

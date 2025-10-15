@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="card shadow-sm">
+
+        <!-- Card Header -->
+        <div class="card-header bg-primary text-white">
+            <h3 class="mb-0">{{ job.title }}</h3>
+        </div>
+
+        <!-- Card Body -->
+        <div class="card-body">
+            <ul class="list-group list-group-flush mb-3">
+                <li class="list-group-item"><strong>Company:</strong> {{ job.employer.company_name }}</li>
+                <li class="list-group-item"><strong>Position:</strong> {{ job.position }}</li>
+                <li class="list-group-item"><strong>Location:</strong> {{ job.location }} ({{ job.joblocationtype }})</li>
+                <li class="list-group-item"><strong>Salary:</strong> ${{ job.salary }} k/month</li>
+                <li class="list-group-item"><strong>Job Type:</strong> {{ job.jobtype }}</li>
+                <li class="list-group-item"><strong>Published:</strong> {{ job.publish_date }}</li>
+                <li class="list-group-item"><strong>Deadline:</strong> {{ job.deadline }}</li>
+                <li class="list-group-item"><strong>Minimum Qualification:</strong> {{ job.min_qualification }}</li>
+                <li class="list-group-item"><strong>Required Experience:</strong> {{ job.req_experience }}</li>
+                <li class="list-group-item"><strong>Number of Vacancies:</strong> {{ job.no_of_vacancy }}</li>
+            </ul>
+        </div>
+
+        <!-- Card Footer -->
+        <div class="card-footer text-end bg-light">
+            <a href="{% url 'apply_jobs' job.id %}?jobTitle={{ job.title|urlencode }}" class="btn btn-success">
+                Apply Now
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

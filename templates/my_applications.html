@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">My Job Applications</h2>
+
+    {% if applications %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Status</th>
+                        <th>Applied On</th>
+                        <th>Remarks</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                        <tr>
+                            <td>{{ application.job.title }}</td>
+                            <td>{{ application.job.employer.company_name }}</td>
+                            <td>
+                                {% if application.status == 'Applied' %}
+                                    <span class="badge bg-primary">{{ application.status }}</span>
+                                {% elif application.status == 'Under Review' %}
+                                    <span class="badge bg-warning text-dark">{{ application.status }}</span>
+                                {% elif application.status == 'Selected' %}
+                                    <span class="badge bg-success">{{ application.status }}</span>
+                                {% elif application.status == 'Waiting' %}
+                                    <span class="badge bg-info text-dark">{{ application.status }}</span>
+                                {% elif application.status == 'Rejected' %}
+                                    <span class="badge bg-danger">{{ application.status }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ application.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>{{ application.date|date:"M d, Y" }}</td>
+                            <td>{{ application.remarks|default:"-" }}</td>
+                            <td>
+                                <a href="{% url 'job_detail' jid=application.job.id %}" class="btn btn-sm btn-primary">
+                                    View Job
+                                </a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center" role="alert">
+            You have not applied for any jobs yet.
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

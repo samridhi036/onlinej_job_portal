@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DreamJobs - Employer Dashboard</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet"
+          crossorigin="anonymous">
+</head>
+<body>
+    <!-- Header -->
+    <header class="py-3" style="background-color: rgb(13,65,112); width:100%;">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="{% url 'emp_dashboard' %}" class="d-flex align-items-center text-decoration-none text-white">
+                <img src="{% static 'images/DJ.png' %}" height="40" class="me-2">
+                <span class="fs-4 fw-bold">DreamJobs</span>
+            </a>
+
+            <nav>
+                <ul class="nav">
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'emp_dashboard' %}">Home</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'emp_dashboard' %}">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link text-white" href="{% url 'emp_dashboard' %}">Contact Us</a></li>
+                    {% if request.user.is_authenticated %}
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'post_form' %}">Post Jobs</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'posted_jobs' %}">Posted Jobs</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'employer_applications' %}">Applications</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'employer_profile' %}">Profile</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'employer_logout' %}">Logout</a></li>
+                    {% else %}
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'employer_login' %}">Login</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="{% url 'employer_register' %}">Register</a></li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="pt-5 text-light" style="background-color: rgb(13,65,112); width:100%;">
+        <div class="container text-center py-3">
+            &copy; 2025 DreamJobs. All rights reserved.
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

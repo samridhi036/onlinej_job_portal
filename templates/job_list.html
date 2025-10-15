@@ -1,0 +1,196 @@
+{% extends 'base.html' %}
+
+{% load custom_filters %}
+{% load static %}
+
+
+
+{% block content %}
+
+<div class="container py-5">
+
+    <!-- 🔍 Search & Filter Row -->
+    <div class="row mb-4 align-items-center">
+        <div class="col-md-8 mb-2 mb-md-0">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Search jobs..." id="searchJobs">
+                <button class="btn btn-primary" type="button"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <select class="form-select" id="jobType">
+                <option value="">Select job type</option>
+                {% for value, display in job_type %}
+                    <option value="{{ value }}">{{ display }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- 🧰 Filters Sidebar -->
+        <aside class="col-lg-3 mb-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Job Location Type</h5>
+                    {% for value, display in job_location_types %}
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="job_location_type" id="loc-{{ forloop.counter }}" value="{{ value }}">
+                            <label class="form-check-label" for="loc-{{ forloop.counter }}">{{ display }}</label>
+                        </div>
+                    {% endfor %}
+
+                    <hr>
+
+                    <h5>Salary Range</h5>
+                    <input type="range" min="0" max="100000" step="1000" value="50000"
+                           class="form-range" id="salary-range"
+                           oninput="salaryOutput.value = this.value">
+                    <p>Up to: $<output id="salaryOutput">50000</output>/month</p>
+
+                    <button class="btn btn-primary w-100 mt-3">Apply Filters</button>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 📄 Job Listings -->
+        <section class="col-lg-9">
+
+            <!-- Sort + Count -->
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <div>
+                    <span>Sort by:</span>
+                    <select class="form-select d-inline-block w-auto" id="sort-by">
+                        <option value="recent">Most Recent</option>
+                        <option value="salary-high">Salary (High to Low)</option>
+                        <option value="salary-low">Salary (Low to High)</option>
+                        <option value="relevant">Most Relevant</option>
+                    </select>
+                </div>
+                <span class="badge bg-secondary">{{ jobs|length }} jobs found</span>
+            </div>
+
+            <!-- Flash Messages -->
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Job Cards -->
+            <div class="row g-4">
+                {% for job_dict in jobs %}
+                    {% with job=job_dict.job|default:job_dict score=job_dict.score|default:None %}
+
+                    <div class="col-md-6">
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+
+                                <!-- Header: Logo, Title, Company, Score -->
+                                <div class="d-flex align-items-center mb-3">
+                                    {% if job.employer.company_name %}
+                                        <img src="{% if job.employer.company_logo %}{{ job.employer.company_logo.url }}{% else %}{% static 'images/DJ.png.jpg' %}{% endif %}"
+                                             alt="{{ job.employer.company_name }}" class="me-3" style="width:50px;height:50px;">
+                                    {% endif %}
+                                    <div>
+                                        <h5 class="card-title mb-0">{{ job.title }}</h5>
+                                        <small class="text-muted">{{ job.employer.company_name }}</small>
+                                    </div>
+                                    {% if score %}
+                                        <span class="badge bg-success ms-auto">
+                                            {{ score|floatformat:2|mul:100 }}% match
+                                        </span>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Short Description -->
+                                <p class="card-text">{{ job.min_qualification|truncatewords:30 }}</p>
+
+                                <!-- Meta Info -->
+                                <div class="d-flex justify-content-between flex-wrap small text-muted mb-2">
+                                    <span><i class="fas fa-map-marker-alt"></i> {{ job.location }}</span>
+                                    <span><i class="fas fa-dollar-sign"></i> {{ job.salary }}</span>
+                                    <span><i class="fas fa-clock"></i> {{ job.jobtype }}</span>
+                                </div>
+
+                                <!-- Required Skills -->
+                                <p>
+                                    <strong>Required Skills:</strong>
+                                    {% for skill in job.category_set.all %}
+                                        <span class="badge bg-secondary">{{ skill.title }}</span>
+                                    {% empty %}
+                                        <span class="text-muted">No skills listed</span>
+                                    {% endfor %}
+                                </p>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="card-footer d-flex justify-content-between flex-wrap">
+                                <a href="{% url 'save_job' jid=job.id %}" class="btn btn-outline-primary btn-sm mb-1">
+                                    <i class="far fa-bookmark"></i> Save
+                                </a>
+                                <a href="{% url 'apply_jobs' jid=job.id %}" class="btn btn-primary btn-sm mb-1">
+                                    Apply Now
+                                </a>
+                                <a href="{% url 'job_detail' jid=job.id %}" class="btn btn-outline-secondary btn-sm mb-1">
+                                    View Detail
+                                </a>
+                            </div>
+
+                            <!-- Posted Date -->
+                            <div class="card-footer text-end small text-muted">
+                                Posted {{ job.publish_date|timesince }} ago
+                            </div>
+                        </div>
+                    </div>
+
+                    {% endwith %}
+                {% endfor %}
+
+            </div>
+
+            <!-- Pagination -->
+            <nav aria-label="Job pagination" class="mt-4">
+                <ul class="pagination justify-content-center flex-wrap">
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link"><i class="fas fa-chevron-left"></i> Previous</span>
+                        </li>
+                    {% endif %}
+
+                    {% for num in page_obj.paginator.page_range %}
+                        {% if page_obj.number == num %}
+                            <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+                        {% elif num > page_obj.number|add:'-3' and num < page_obj.number|add:'3' %}
+                            <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    {% else %}
+                        <li class="page-item disabled">
+                            <span class="page-link">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </span>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </section>
+    </div>
+</div>
+{% endblock %}

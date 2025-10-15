@@ -1,0 +1,85 @@
+{% extends 'employer/employer_dashboard.html'%}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Job Applications</h2>
+
+    {% if applications %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Resume</th>
+                        <th>Cover Letter</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for application in applications %}
+                        <tr>
+                            <td>{{ application.job_seeker.first_name }} {{ application.job_seeker.middle_name }} {{ application.job_seeker.last_name }}</td>
+                            <td>{{ application.job_seeker.user.email }}</td>
+                            <td>{{ application.job_seeker.phone }}</td>
+                            <td>
+                                {% if application.resume %}
+                                    <a href="{{ application.resume.url }}" target="_blank" class="btn btn-sm btn-outline-primary">View Resume</a>
+                                {% else %}
+                                    <span class="text-muted">No Resume</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if application.cover_letter %}
+                                    <a href="{{ application.cover_letter.url }}" target="_blank" class="btn btn-sm btn-outline-secondary">View Cover Letter</a>
+                                {% else %}
+                                    <span class="text-muted">No Cover Letter</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if application.status == 'Applied' %}
+                                    <span class="badge bg-primary">{{ application.status }}</span>
+                                {% elif application.status == 'Under Review' %}
+                                    <span class="badge bg-warning text-dark">{{ application.status }}</span>
+                                {% elif application.status == 'Selected' %}
+                                    <span class="badge bg-success">{{ application.status }}</span>
+                                {% elif application.status == 'Waiting' %}
+                                    <span class="badge bg-info text-dark">{{ application.status }}</span>
+                                {% elif application.status == 'Rejected' %}
+                                    <span class="badge bg-danger">{{ application.status }}</span>
+                                {% else %}
+                                    <span class="badge bg-secondary">{{ application.status }}</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <div class="dropdown">
+                                    <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                        Actions
+                                    </button>
+                                    <ul class="dropdown-menu">
+                                        {% for key, value in status_choices %}
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="{% url 'update_application_status' application.id key %}">
+                                                    {{ value }}
+                                                </a>
+                                            </li>
+                                        {% endfor %}
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info">No applications yet.</div>
+    {% endif %}
+</div>
+
+{% endblock %}

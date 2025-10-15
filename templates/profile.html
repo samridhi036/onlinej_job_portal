@@ -1,0 +1,215 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mt-4">
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+    {% endfor %}
+</div>
+
+<form method="POST" action="{% url 'profile' %}" id="profileForm">
+    {% csrf_token %}
+
+    <!-- Personal Information -->
+    <div class="card mb-4">
+        <div class="card-header">Personal Information</div>
+        <div class="card-body row g-3">
+            <div class="col-md-4">
+                <label>First Name</label>
+                <span class="editable-text form-control">{{ job_seeker.first_name }}</span>
+            </div>
+            <div class="col-md-4">
+                <label>Middle Name</label>
+                <span class="editable-text form-control">{{ job_seeker.middle_name }}</span>
+            </div>
+            <div class="col-md-4">
+                <label>Last Name</label>
+                <span class="editable-text form-control">{{ job_seeker.last_name }}</span>
+            </div>
+            <div class="col-md-4">
+                <label>Gender</label>
+                <span class="editable-text form-control">{{ job_seeker.gender }}</span>
+            </div>
+            <div class="col-md-4">
+                <label>Date of Birth</label>
+                <span class="editable-text form-control">{{ job_seeker.dob }}</span>
+            </div>
+            <div class="col-md-4">
+                <label>Phone</label>
+                <span class="editable-text form-control">{{ job_seeker.phone }}</span>
+            </div>
+            <div class="col-md-6">
+                <label>Email</label>
+                <span class="editable-text form-control">{{ job_seeker.email }}</span>
+            </div>
+            <div class="col-md-6">
+                <label>Location</label>
+                <span class="editable-text form-control">{{ job_seeker.location }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Work Experience
+            <button type="button" class="btn btn-sm btn-outline-primary" id="addExperienceBtn" disabled>+ Add Experience</button>
+        </div>
+        <div class="card-body" id="experienceSection">
+            {% if experiences %}
+                {% for exp in experiences %}
+                <div class="mb-3 experience-item border p-2 rounded">
+                    <div class="row g-2">
+                        <div class="col-md-3"><label>Title</label><span class="editable-text form-control">{{ exp.job_title }}</span></div>
+                        <div class="col-md-3"><label>Company</label><span class="editable-text form-control">{{ exp.company }}</span></div>
+                        <div class="col-md-3"><label>Start</label><span class="editable-text form-control">{{ exp.start_date }}</span></div>
+                        <div class="col-md-3"><label>End</label><span class="editable-text form-control">{{ exp.end_date|default_if_none:"Present" }}</span></div>
+                        <div class="col-12"><label>Remarks</label><span class="editable-text form-control">{{ exp.remarks }}</span></div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="mb-3 experience-item border p-2 rounded">
+                    <div class="row g-2">
+                        <div class="col-md-3"><label>Title</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-3"><label>Company</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-3"><label>Start</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-3"><label>End</label><span class="editable-text form-control"></span></div>
+                        <div class="col-12"><label>Remarks</label><span class="editable-text form-control"></span></div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Training -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Training & Certifications
+            <button type="button" class="btn btn-sm btn-outline-primary" id="addTrainingBtn" disabled>+ Add Training</button>
+        </div>
+        <div class="card-body" id="trainingSection">
+            {% if trainings %}
+                {% for tr in trainings %}
+                <div class="mb-3 training-item border p-2 rounded">
+                    <div class="row g-2">
+                        <div class="col-md-4"><label>Title</label><span class="editable-text form-control">{{ tr.title }}</span></div>
+                        <div class="col-md-4"><label>Start</label><span class="editable-text form-control">{{ tr.start_date }}</span></div>
+                        <div class="col-md-4"><label>End</label><span class="editable-text form-control">{{ tr.end_date }}</span></div>
+                        <div class="col-12"><label>Remarks</label><span class="editable-text form-control">{{ tr.remarks }}</span></div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="mb-3 training-item border p-2 rounded">
+                    <div class="row g-2">
+                        <div class="col-md-4"><label>Title</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-4"><label>Start</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-4"><label>End</label><span class="editable-text form-control"></span></div>
+                        <div class="col-12"><label>Remarks</label><span class="editable-text form-control"></span></div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Skills
+            <button type="button" class="btn btn-sm btn-outline-primary" id="addSkillBtn" disabled>+ Add Skill</button>
+        </div>
+        <div class="card-body" id="skillsSection">
+            {% if skills %}
+                {% for sk in skills %}
+                <div class="mb-2"><span class="editable-text form-control">{{ sk.name }}</span></div>
+                {% endfor %}
+            {% else %}
+                <div class="mb-2"><span class="editable-text form-control"></span></div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Qualifications -->
+    <div class="card mb-4">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            Qualifications
+            <button type="button" class="btn btn-sm btn-outline-primary" id="addQualificationBtn" disabled>+ Add Qualification</button>
+        </div>
+        <div class="card-body" id="qualificationsSection">
+            {% if qualifications %}
+                {% for q in qualifications %}
+                <div class="mb-3 qualification-item border p-2 rounded">
+                    <div class="row g-2">
+                        <div class="col-md-3"><label>Title</label><span class="editable-text form-control">{{ q.title }}</span></div>
+                        <div class="col-md-3"><label>Institution</label><span class="editable-text form-control">{{ q.institution }}</span></div>
+                        <div class="col-md-3"><label>Grade</label><span class="editable-text form-control">{{ q.grade }}</span></div>
+                        <div class="col-md-3"><label>Details</label><span class="editable-text form-control">{{ q.detail }}</span></div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="mb-3 qualification-item border p-2 rounded">
+                    <div class="row g-2">
+                        <div class="col-md-3"><label>Title</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-3"><label>Institution</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-3"><label>Grade</label><span class="editable-text form-control"></span></div>
+                        <div class="col-md-3"><label>Details</label><span class="editable-text form-control"></span></div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="mb-4">
+        <button type="button" class="btn btn-warning" id="editBtn">Edit</button>
+        <button type="submit" class="btn btn-primary" id="saveBtn" style="display:none;">Save</button>
+    </div>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const editBtn = document.getElementById("editBtn");
+    const saveBtn = document.getElementById("saveBtn");
+
+    editBtn.addEventListener("click", function() {
+        // Replace spans with inputs for editing
+        document.querySelectorAll(".editable-text").forEach(span => {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.value = span.innerText.trim();
+            input.name = span.previousSibling ? span.previousSibling.textContent.replace(":", "").trim().toLowerCase().replace(/\s+/g,"_")+"[]" : "field[]";
+            input.className = "form-control mb-1";
+            span.parentNode.replaceChild(input, span);
+        });
+
+        // Enable add buttons
+        document.querySelectorAll("#addExperienceBtn, #addTrainingBtn, #addSkillBtn, #addQualificationBtn").forEach(btn => btn.removeAttribute("disabled"));
+
+        editBtn.style.display = "none";
+        saveBtn.style.display = "inline-block";
+    });
+
+    function addItem(buttonId, sectionId, itemClass) {
+        const btn = document.getElementById(buttonId);
+        if (!btn) return;
+        btn.addEventListener("click", function() {
+            const container = document.getElementById(sectionId);
+            const template = container.querySelector(`.${itemClass}`);
+            const newItem = template.cloneNode(true);
+            newItem.querySelectorAll("input").forEach(el => el.value = "");
+            container.appendChild(newItem);
+        });
+    }
+
+    addItem("addExperienceBtn", "experienceSection", "experience-item");
+    addItem("addTrainingBtn", "trainingSection", "training-item");
+    addItem("addSkillBtn", "skillsSection", "mb-2");
+    addItem("addQualificationBtn", "qualificationsSection", "qualification-item");
+});
+</script>
+
+{% endblock %}

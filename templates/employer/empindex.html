@@ -1,0 +1,121 @@
+{% extends 'employer/employer_dashboard.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section (visible to everyone) -->
+<section class="hero py-5 text-center"
+         style="background: url('{% static 'images/hero_1.jpg' %}') no-repeat center center; background-size: cover; color: white;">
+    <div class="container">
+        <h2 class="display-4">FIND RIGHT TALENTS WITH <span class="text-primary">DREAM JOBS</span> TODAY</h2>
+
+<!--        <form class="row g-2 justify-content-center">-->
+<!--            <div class="col-md-4">-->
+<!--                <input type="text" class="form-control" placeholder="Job title, keywords, or company">-->
+<!--            </div>-->
+<!--            <div class="col-md-3">-->
+<!--                <input type="text" class="form-control" placeholder="Location">-->
+<!--            </div>-->
+<!--            <div class="col-md-2">-->
+<!--                <button type="submit" class="btn btn-primary w-100">Search Jobs</button>-->
+<!--            </div>-->
+<!--        </form>-->
+    </div>
+</section>
+
+<!-- Stats Cards (only for logged-in employers) -->
+{% if request.user.is_authenticated %}
+<div class="stats-cards my-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <i class="fas fa-briefcase fa-2x mb-2 text-primary"></i>
+                <h3>{{ active_jobs_count }}</h3>
+                <p>Active Jobs</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <i class="fas fa-users fa-2x mb-2 text-success"></i>
+                <h3>{{ total_applicants_count }}</h3>
+                <p>Total Applicants</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm p-3">
+                <i class="fas fa-file-alt fa-2x mb-2 text-warning"></i>
+                <h3>{{ new_applications_count }}</h3>
+                <p>New Applications</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Featured Categories (visible to everyone) -->
+<section class="categories py-5">
+    <div class="container">
+        <h2 class="mb-4 text-center">Popular Job Categories</h2>
+        <div class="row g-4">
+            {% for category in categories %}
+            <div class="col-md-3 col-sm-6">
+                <div class="card text-center h-100 shadow-sm">
+                    {% if category.image %}
+                        <img src="{{ category.image.url }}" class="card-img-top" alt="{{ category.title }}">
+                    {% else %}
+                        <div class="py-5"><i class="fas fa-briefcase fa-3x text-primary"></i></div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ category.title }}</h5>
+                        {% if category.detail %}<p class="card-text">{{ category.detail }}</p>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Featured Jobs (visible to everyone) -->
+<section class="featured-jobs py-5 bg-light">
+    <div class="container">
+        <h2 class="mb-4 text-center">Featured Jobs</h2>
+        <div class="row g-4">
+            {% for job in featured_jobs %}
+            <div class="col-md-4 col-sm-6">
+                <div class="card h-100 shadow-sm">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <img src="{% static 'images/company_placeholder.png' %}" alt="{{ job.employer }}" height="40">
+                        <div>
+                            <span class="badge bg-primary">{{ job.role }}</span>
+                            <span class="badge bg-secondary">${{ job.salary|floatformat:0 }}</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <h5 class="card-title">{{ job.title }}</h5>
+                        <p class="mb-1 text-muted">{{ job.employer }}</p>
+                        <p class="mb-1"><i class="fas fa-map-marker-alt"></i> {{ job.category }}</p>
+                        <p class="card-text">{{ job.min_qualification }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Call to Action (visible to everyone) -->
+<!--<section class="cta py-5 text-center" style="background-color: #e9ecef;">-->
+<!--    <div class="container">-->
+<!--        <h2 class="mb-3">Ready to post your jobs?</h2>-->
+<!--        <p class="mb-4">Create an employer account and start posting jobs today</p>-->
+<!--        {% if not request.user.is_authenticated %}-->
+<!--        <div class="d-flex justify-content-center gap-3">-->
+<!--            <a href="{% url 'employer_register' %}" class="btn btn-primary btn-lg">Register Now</a>-->
+<!--            <a href="{% url 'employer_login' %}" class="btn btn-outline-primary btn-lg">Login</a>-->
+<!--        </div>-->
+<!--        {% endif %}-->
+<!--    </div>-->
+<!--</section>-->
+
+{% endblock %}

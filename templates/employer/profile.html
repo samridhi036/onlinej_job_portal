@@ -1,0 +1,87 @@
+{% extends 'employer/employer_dashboard.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Display messages -->
+<div class="container mt-2">
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+</div>
+
+<form method="POST" action="{% url 'employer_profile' %}" id="employerProfileForm">
+    {% csrf_token %}
+
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-md-4 text-center">
+                <img src="{% static 'images/company_placeholder.png' %}"
+                     alt="{{ employer.company_name }}"
+                     class="img-fluid rounded-circle mb-3" width="150">
+            </div>
+
+            <div class="col-md-8">
+                <p><strong>Full Name:</strong> <span class="editable-text">{{ employer.full_name }}</span></p>
+                <p><strong>Company Name:</strong> <span class="editable-text">{{ employer.company_name }}</span></p>
+                <p><strong>Company Location:</strong> <span class="editable-text">{{ employer.company_location }}</span></p>
+                <p><strong>Email:</strong> <span class="editable-text">{{ employer.email }}</span></p>
+                <p><strong>Phone:</strong> <span class="editable-text">{{ employer.phone }}</span></p>
+                <p><strong>Company Website:</strong>
+                    <span class="editable-text">{% if employer.company_website %}{{ employer.company_website }}{% endif %}</span>
+                </p>
+
+                <button type="button" class="btn btn-warning mt-2" id="editBtn">
+                    <i class="fas fa-edit me-2"></i>Edit
+                </button>
+                <button type="submit" class="btn btn-primary mt-2" id="saveBtn" style="display:none;">
+                    <i class="fas fa-save me-2"></i>Save
+                </button>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="row">
+            <div class="col-12">
+                <h3>Posted Jobs</h3>
+                {% if posted_jobs %}
+                    <ul class="list-group">
+                        {% for job in posted_jobs %}
+                            <li class="list-group-item">
+                                <strong>{{ job.title }}</strong> - {{ job.location }}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No jobs posted yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const editBtn = document.getElementById("editBtn");
+    const saveBtn = document.getElementById("saveBtn");
+
+    editBtn.addEventListener("click", function() {
+        document.querySelectorAll(".editable-text").forEach(span => {
+            const input = document.createElement("input");
+            input.type = "text";
+            input.name = span.previousElementSibling.innerText.replace(":", "").toLowerCase().replace(/\s+/g,"_");
+            input.value = span.innerText;
+            input.className = "form-control mb-1";
+            span.parentNode.replaceChild(input, span);
+        });
+
+        editBtn.style.display = "none";
+        saveBtn.style.display = "inline-block";
+    });
+});
+</script>
+
+{% endblock %}

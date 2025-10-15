@@ -1,0 +1,333 @@
+/* About Us Page Styles */
+.about-container h1,
+.about-container h2 {
+    color: #0d6efd; /* Bootstrap primary color */
+}
+
+.about-container p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+}
+
+.about-container ul.list-group-item {
+    font-size: 1rem;
+    border: none;
+    padding-left: 0;
+    padding-right: 0;
+    color: #333;
+}
+
+/* Team Members */
+.team-member .card {
+    background: #f8f9fa;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.team-member .card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.team-member img {
+    border: 4px solid #0d6efd;
+    transition: transform 0.3s;
+}
+
+.team-member img:hover {
+    transform: scale(1.05);
+}
+
+.team-member h3 {
+    margin-top: 15px;
+    font-size: 1.25rem;
+    color: #0d6efd;
+}
+
+.team-member p {
+    font-size: 1rem;
+    color: #666;
+}
+
+/* Spacing */
+.about-container section {
+    margin-bottom: 3rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .team-member img {
+        width: 120px;
+        height: 120px;
+    }
+}
+
+/* seeker profile */
+/* Profile Container */
+.profile-container {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-header h2 {
+    font-weight: 600;
+}
+
+.profile-left {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.profile-pic-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 15px;
+}
+
+.profile-pic-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #007bff;
+}
+
+.upload-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+}
+
+.upload-overlay input[type="file"] {
+    display: none;
+}
+
+.basic-info h4 {
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.basic-info p {
+    margin-bottom: 5px;
+}
+
+.profile-right .profile-section {
+    margin-bottom: 25px;
+}
+
+.profile-right .profile-section h5 {
+    font-weight: 600;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 5px;
+}
+
+.edit-field {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.skills-display .badge {
+    margin-right: 5px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.experience-display .experience-item,
+.education-display .education-item {
+    background-color: #f8f9fa;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+}
+
+.experience-display .experience-item h6,
+.education-display .education-item h6 {
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.experience-display .experience-item p,
+.education-display .education-item p {
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.btn-edit,
+.btn-save {
+    font-weight: 500;
+}
+
+.btn-add {
+    font-size: 0.85rem;
+}
+
+@media (max-width: 767px) {
+    .profile-left {
+        margin-bottom: 20px;
+    }
+}
+
+
+        /* CSS will be inlined here */
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #f8f9fa;
+            --text-color: #333;
+            --border-color: #dee2e6;
+        }
+
+        body {
+            background-color: #f5f7f9;
+            color: var(--text-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .profile-header {
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            border: 5px solid white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            object-fit: cover;
+        }
+
+        .profile-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .profile-card .card-header {
+            background-color: white;
+            border-bottom: 2px solid var(--primary-color);
+            font-weight: 600;
+            color: var(--secondary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-badge {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 5px;
+            display: inline-block;
+        }
+
+        .edit-btn {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.05);
+        }
+
+        .save-btn {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 20px;
+            transition: all 0.3s;
+            display: none;
+        }
+
+        .save-btn:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        .edit-field {
+            display: none;
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+        }
+
+        .profile-content {
+            min-height: 30px;
+            padding: 10px 0;
+        }
+
+        .social-icon {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-right: 15px;
+            transition: color 0.3s;
+        }
+
+        .social-icon:hover {
+            color: var(--secondary-color);
+        }
+
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+
+        .experience-item, .qualification-item, .training-item {
+            border-left: 3px solid var(--primary-color);
+            padding-left: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-add-btn {
+            background-color: var(--accent-color);
+            border: 1px dashed var(--border-color);
+            color: var(--secondary-color);
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .section-add-btn:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="mb-4">My Saved Jobs</h2>
+
+    {% if saved_jobs %}
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover align-middle">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Job Title</th>
+                        <th>Company</th>
+                        <th>Saved On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for saved in saved_jobs %}
+                        <tr>
+                            <td>{{ saved.job.title }}</td>
+                            <td>{{ saved.job.employer.company_name }}</td>
+                            <td>{{ saved.saved_at|date:"M d, Y" }}</td>
+                            <td class="d-flex gap-2">
+                                <a href="{% url 'job_detail' jid=saved.job.id %}" class="btn btn-sm btn-primary">
+                                    View Job
+                                </a>
+                                <form action="{% url 'remove_saved_job' saved.id %}" method="POST" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                                </form>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="alert alert-info text-center" role="alert">
+            You have no saved jobs.
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'employer/employer_dashboard.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <!-- Header -->
+                    <div class="mb-4 text-center">
+                        <h1><i class="fas fa-briefcase"></i> Post a New Job</h1>
+                        <p>Fill out the form below to list your job opportunity</p>
+                    </div>
+
+                    <!-- Job Posting Form -->
+                    <form id="jobPostForm" method="POST" action="{% url 'post_form' %}" enctype="multipart/form-data">
+                        {% csrf_token %}
+
+                        <!-- Job Details -->
+                        <h5 class="mb-3">Job Details</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="jobTitle" class="form-label">Job Title*</label>
+                                <input type="text" class="form-control" id="jobTitle" name="jobTitle" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="jobPosition" class="form-label">Position*</label>
+                                <input type="text" class="form-control" id="jobPosition" name="jobPosition" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="jobCategory" class="form-label">Job Category*</label>
+                                <select id="jobCategory" name="jobCategory" class="form-select" required>
+                                    <option value="">Select a category</option>
+                                    {% for category in categories %}
+                                        <option value="{{ category.id }}">{{ category.title }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="jobType" class="form-label">Job Type*</label>
+                                <select id="jobType" name="jobType" class="form-select" required>
+                                    <option value="">Select job type</option>
+                                    {% for value, display in job_types %}
+                                        <option value="{{ value }}">{{ display }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="salary" class="form-label">Salary*</label>
+                                <input type="text" class="form-control" id="salary" name="salary" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="jobLocation" class="form-label">Job Location*</label>
+                                <input type="text" class="form-control" id="jobLocation" name="jobLocation" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="jobLocationType" class="form-label">Job Location Type*</label>
+                                <select id="jobLocationType" name="jobLocationType" class="form-select" required>
+                                    <option value="">Select location type</option>
+                                    {% for value, display in job_location_types %}
+                                        <option value="{{ value }}">{{ display }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Job Requirements -->
+                        <h5 class="mb-3">Job Requirements</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="minQualification" class="form-label">Minimum Qualification*</label>
+                                <textarea id="minQualification" name="minQualification" rows="3" class="form-control" required></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="reqExperience" class="form-label">Required Experience*</label>
+                                <textarea id="reqExperience" name="reqExperience" rows="3" class="form-control" required></textarea>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="noOfVacancy" class="form-label">Number of Vacancies*</label>
+                                <input type="number" class="form-control" id="noOfVacancy" name="noOfVacancy" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="publishDate" class="form-label">Publish Date*</label>
+                                <input type="date" class="form-control" id="publishDate" name="publishDate" required>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="deadline" class="form-label">Application Deadline*</label>
+                                <input type="date" class="form-control" id="deadline" name="deadline" required>
+                            </div>
+                        </div>
+
+                        <!-- Company Info -->
+                        <h5 class="mb-3">Company Info</h5>
+                        <div class="row g-3 mb-4">
+                            <div class="col-md-6">
+                                <label for="companyName" class="form-label">Company Name*</label>
+                                <input type="text" class="form-control" id="companyName" name="companyName" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="companyWebsite" class="form-label">Company Website</label>
+                                <input type="url" class="form-control" id="companyWebsite" name="companyWebsite">
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg">Post Job</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
